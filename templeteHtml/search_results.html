@@ -1,0 +1,19 @@
+<!-- search_results.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résultats de la Recherche</title>
+</head>
+<body>
+    <h1>Résultats de la Recherche</h1>
+
+    <ul>
+        {{range .}}
+        <a href="{{.Name}}"><img src="{{.Image}}"></a>
+        <li>{{.Name}} </li>
+        {{end}}
+    </ul>
+</body>
+</html>
