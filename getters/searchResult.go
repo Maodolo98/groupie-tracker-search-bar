@@ -2,6 +2,7 @@
 package getters
 
 import (
+	"fmt"
 	s "gp/structure"
 	"os"
 	"strconv"
@@ -20,26 +21,24 @@ func PerformSearch(query string) ([]s.SearchResult, error) {
 	if err != nil {
 		os.Exit(0)
 	}
-	for i := 0; i < len(artists); i++  {
-		if containsIgnoreCase(artists[i].Name, query) {
+	for _, artist := range artists {
+		if containsIgnoreCase(artist.Name, query) {
 			searchResults = append(searchResults, s.SearchResult{Name: artist.Name, Image: artist.Image, CreationDate: artist.CreationDate, FirstAlbum: artist.FirstAlbum, Members: artist.Members})
 
 		}
 		if containsIgnoreCase(strconv.Itoa(artist.CreationDate), query) {
 			searchResults = append(searchResults, s.SearchResult{Name: artist.Name, Image: artist.Image, CreationDate: artist.CreationDate, FirstAlbum: artist.FirstAlbum, Members: artist.Members})
-			break
+
 		}
 		if containsIgnoreCase(artist.FirstAlbum, query) {
 			searchResults = append(searchResults, s.SearchResult{Name: artist.Name, Image: artist.Image, CreationDate: artist.CreationDate, FirstAlbum: artist.FirstAlbum, Members: artist.Members})
-			break
+
 		}
 
 		//Ajoutez d'autres logiques de recherche pour les membres, emplacements, etc.
-		for i := 0; i < len(artist.Members); i++ {
-			if containsIgnoreCase(artist.Members[i], query) {
+		for _, member := range artist.Members  {
+			if containsIgnoreCase(member, query) {
 				searchResults = append(searchResults, s.SearchResult{Name: artist.Name, Image: artist.Image, CreationDate: artist.CreationDate, FirstAlbum: artist.FirstAlbum, Members: artist.Members})
-				i = len(artist.Members)
-				break
 			}
 		}
 
@@ -48,8 +47,6 @@ func PerformSearch(query string) ([]s.SearchResult, error) {
 			for i := 0; i < len(location.Locations); i++ {
 				if containsIgnoreCase(location.Locations[i], query) {
 					searchResults = append(searchResults, s.SearchResult{Name: artist.Name, Image: artist.Image, CreationDate: artist.CreationDate, FirstAlbum: artist.FirstAlbum, Members: artist.Members, Loc: location.Locations})
-					i = len(location.Locations)
-					break
 				}
 			}
 		}
@@ -67,6 +64,7 @@ func PerformSearch(query string) ([]s.SearchResult, error) {
 	}
 
 	// Ajoutez d'autres logiques de recherche pour les emplacements, dates, etc.
+	fmt.Println(searchResults)
 
 	return searchResults, nil
 }
