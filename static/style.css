@@ -18,6 +18,10 @@ h2{
     color: #F0F3FA;
     text-align: center;
     padding: 10px 0;
+    z-index: 1;
+}
+.search{
+    z-index: 1;
 }
 table a>img {
     border-radius: 5px 5px 0 0;
@@ -41,6 +45,7 @@ table:hover{
     flex-wrap: wrap;
     justify-content: space-around;
    align-items: center;
+   z-index: 2;
 }
 h2,h1{
     pointer-events: none;

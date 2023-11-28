@@ -2,13 +2,11 @@ package getters
 
 import (
 	"encoding/json"
-	"fmt"
 	m "gp/structure"
 )
 
 func GetDate(datesURL string) (m.Date, error) {
 	var dates m.Date
-	fmt.Println(datesURL)
 	datesData, err := FetchData(datesURL)
 	if err != nil {
 		return dates, err

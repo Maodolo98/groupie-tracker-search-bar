@@ -11,10 +11,12 @@
         <h1>GROUPIE-TRACKER </h1>
         <br><br>
     </div>
-    <form action="/search" method="GET">
-        <input type="text" name="q" placeholder="Rechercher...">
-        <input type="submit" value="Rechercher">
-    </form>
+    <div class="search">
+        <form action="/search" method="GET">
+            <input type="text" name="q" placeholder="Rechercher...">
+            <input type="submit" value="Rechercher">
+        </form>
+    </div>
     <div class="infos">
         {{range .Artistes}}
         <table>
