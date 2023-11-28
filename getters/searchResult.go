@@ -24,23 +24,23 @@ func PerformSearch(query string) ([]s.SearchResult, error) {
 	for _, artist := range artists {
 		if containsIgnoreCase(artist.Name, query) {
 			addResult(&searchResults, s.SearchResult{Name: artist.Name, Image: artist.Image, CreationDate: artist.CreationDate, FirstAlbum: artist.FirstAlbum, Members: artist.Members})
-			fmt.Println(1)
+
 		}
 
 		if containsIgnoreCase(strconv.Itoa(artist.CreationDate), query) {
 			addResult(&searchResults, s.SearchResult{Name: artist.Name, Image: artist.Image, CreationDate: artist.CreationDate, FirstAlbum: artist.FirstAlbum, Members: artist.Members})
-			fmt.Println(2)
+
 		}
 		if containsIgnoreCase(artist.FirstAlbum, query) {
 			addResult(&searchResults, s.SearchResult{Name: artist.Name, Image: artist.Image, CreationDate: artist.CreationDate, FirstAlbum: artist.FirstAlbum, Members: artist.Members})
-			fmt.Println(3)
+
 		}
 
 		//Ajoutez d'autres logiques de recherche pour les membres, emplacements, etc.
 		for _, member := range artist.Members {
 			if containsIgnoreCase(member, query) {
 				addResult(&searchResults, s.SearchResult{Name: artist.Name, Image: artist.Image, CreationDate: artist.CreationDate, FirstAlbum: artist.FirstAlbum, Members: artist.Members})
-				fmt.Println(4)
+
 			}
 		}
 
@@ -49,7 +49,7 @@ func PerformSearch(query string) ([]s.SearchResult, error) {
 			for i := 0; i < len(location.Locations); i++ {
 				if containsIgnoreCase(location.Locations[i], query) {
 					addResult(&searchResults, s.SearchResult{Name: artist.Name, Image: artist.Image, CreationDate: artist.CreationDate, FirstAlbum: artist.FirstAlbum, Members: artist.Members, Loc: location.Locations})
-					fmt.Println(5)
+
 				}
 			}
 		}
