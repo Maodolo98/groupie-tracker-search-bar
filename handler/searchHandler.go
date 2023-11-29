@@ -16,6 +16,10 @@ func SearchHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Erreur lors de la recherche", http.StatusInternalServerError)
 		return
 	}
+	if len(searchResults) == 0 {
+		seachvHandler(w, r)
+		return
+	}
 
 	// Utilisez un modèle HTML pour afficher les résultats de la recherche
 	tmpl, err := template.ParseFiles("./templeteHtml/search_results.html")
