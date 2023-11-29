@@ -7,15 +7,25 @@
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
+
     <div class="titre">
         <h1>GROUPIE-TRACKER </h1>
         <br><br>
     </div>
-    <div class="search">
-        <form action="/search" method="GET">
-            <input type="text" name="q" placeholder="Rechercher...">
-            <input type="submit" value="Rechercher">
-        </form>
+    <form action="/search" method="GET">
+        <input list="t" name="q" placeholder="Rechercher...">
+        <input type="submit" value="Rechercher"> 
+        <datalist id ="t">
+            {{range .Artistes}}
+            <option value="{{.Name}}"></option>
+            {{range .Members}}
+            <option value="{{.}}"></option>
+            {{end}}
+            <option value="{{.FirstAlbum}}"></option>
+            <option value="{{.CreationDate}}"></option>
+            {{end}}
+        </datalist>
+    </form>
     </div>
     <div class="infos">
         {{range .Artistes}}
