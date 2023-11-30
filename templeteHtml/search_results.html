@@ -6,15 +6,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Résultats de la Recherche</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <h1>Résultats de la Recherche</h1>
+  <div class="titre">
 
-    <ul>
-        {{range .}}
-        <a href="{{.Name}}"><img src="{{.Image}}"></a>
-        <li>{{.Name}}</li>
-        {{end}}
-    </ul>
+    <h1>Résultats de la Recherche</h1>
+  </div>
+    <div class="infos">
+
+      <ul>
+          {{range .}}
+          <a href="{{.Name}}"><img src="{{.Image}}"></a>
+          <li>{{.Name}}</li>
+          <br><br>
+          {{end}}
+      </ul>
+    </div>
+
 </body>
 </html>
