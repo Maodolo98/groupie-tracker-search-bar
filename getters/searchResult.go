@@ -1,15 +1,13 @@
 package getters
 
 import (
-	"fmt"
 	s "gp/structure"
-	"os"
 	"strconv"
 	"strings"
+	"sync"
 )
 
-// Importez les packages nécessaires
-
+// PerformSearch effectue une recherche sur les artistes, membres, emplacements, dates, etc.
 func PerformSearch(query string) ([]s.SearchResult, error) {
 	var searchResults []s.SearchResult
 
@@ -18,52 +16,71 @@ func PerformSearch(query string) ([]s.SearchResult, error) {
 	// Recherche dans les noms d'artistes
 	artists, err := GetArtiste("https://groupietrackers.herokuapp.com/api/artists")
 	if err != nil {
-		fmt.Println(err.Error())
-		os.Exit(0)
+		return nil, err
 	}
+
+	// Recherche des emplacements pour tous les artistes
+	var locationsMap = make(map[int][]string)
+	var locationsMutex sync.Mutex
+
+	var wg sync.WaitGroup
 	for _, artist := range artists {
-		if containsIgnoreCase(artist.Name, query) {
-			addResult(&searchResults, s.SearchResult{Name: artist.Name, Image: artist.Image, CreationDate: artist.CreationDate, FirstAlbum: artist.FirstAlbum, Members: artist.Members})
+		wg.Add(1)
+		go func(artist s.Artist) {
+			defer wg.Done()
 
-		}
-
-		if containsIgnoreCase(strconv.Itoa(artist.CreationDate), query) {
-			addResult(&searchResults, s.SearchResult{Name: artist.Name, Image: artist.Image, CreationDate: artist.CreationDate, FirstAlbum: artist.FirstAlbum, Members: artist.Members})
-
-		}
-		if containsIgnoreCase(artist.FirstAlbum, query) {
-			addResult(&searchResults, s.SearchResult{Name: artist.Name, Image: artist.Image, CreationDate: artist.CreationDate, FirstAlbum: artist.FirstAlbum, Members: artist.Members})
-
-		}
-
-		//Ajoutez d'autres logiques de recherche pour les membres, emplacements, etc.
-		for _, member := range artist.Members {
-			if containsIgnoreCase(member, query) {
-				addResult(&searchResults, s.SearchResult{Name: artist.Name, Image: artist.Image, CreationDate: artist.CreationDate, FirstAlbum: artist.FirstAlbum, Members: artist.Members})
-
+			locations, err := GetLocation("https://groupietrackers.herokuapp.com/api/locations/" + strconv.Itoa(artist.Id))
+			if err == nil {
+				locationsMutex.Lock()
+				locationsMap[artist.Id] = locations.Locations
+				locationsMutex.Unlock()
 			}
-		}
+		}(artist)
+	}
 
-		location, err := GetLocation("https://groupietrackers.herokuapp.com/api/locations/" + strconv.Itoa(artist.Id))
-		if err == nil {
-			for i := 0; i < len(location.Locations); i++ {
-				if containsIgnoreCase(location.Locations[i], query) {
-					addResult(&searchResults, s.SearchResult{Name: artist.Name, Image: artist.Image, CreationDate: artist.CreationDate, FirstAlbum: artist.FirstAlbum, Members: artist.Members, Loc: location.Locations})
+	wg.Wait()
 
+	// Utilisez la carte des emplacements pour effectuer la recherche
+	for _, artist := range artists {
+		locationsMutex.Lock()
+		locations, exists := locationsMap[artist.Id]
+		locationsMutex.Unlock()
+
+		if exists {
+			for i := 0; i < len(locations); i++ {
+				if containsIgnoreCase(locations[i], query) {
+					addResult(&searchResults, s.SearchResult{Name: artist.Name, Image: artist.Image, CreationDate: artist.CreationDate, FirstAlbum: artist.FirstAlbum, Members: artist.Members, Loc: locations})
 				}
 			}
 		}
 
-		/* 		// Recherche dans les concerts
-		   concert, err := GetDate("https://groupietrackers.herokuapp.com/api/dates/" + strconv.Itoa(artist.Id))
-		   if err == nil {
-			   for _, date := range concert.Dates {
-				   if containsIgnoreCase(date, query) {
-					   searchResults = append(searchResults, s.SearchResult{Name: date, Type: "Concert"})
-				   }
-			   }
-		   }  */
+		if containsIgnoreCase(artist.Name, query) ||
+			containsIgnoreCase(strconv.Itoa(artist.CreationDate), query) ||
+			containsIgnoreCase(artist.FirstAlbum, query) {
 
+			addResult(&searchResults, s.SearchResult{Name: artist.Name, Image: artist.Image, CreationDate: artist.CreationDate, FirstAlbum: artist.FirstAlbum, Members: artist.Members})
+		}
+
+		// Recherche dans les membres
+		for _, member := range artist.Members {
+			if containsIgnoreCase(member, query) {
+				addResult(&searchResults, s.SearchResult{Name: artist.Name, Image: artist.Image, CreationDate: artist.CreationDate, FirstAlbum: artist.FirstAlbum, Members: artist.Members})
+			}
+		}
+
+		// Recherche dans les emplacements (utilisation de la carte préalablement construite)
+
+		/*
+			// Recherche dans les concerts
+			concert, err := GetDate("https://groupietrackers.herokuapp.com/api/dates/" + strconv.Itoa(artist.Id))
+			if err == nil {
+				for _, date := range concert.Dates {
+					if containsIgnoreCase(date, query) {
+						addResult(&searchResults, s.SearchResult{Name: date, Type: "Concert"})
+					}
+				}
+			}
+		*/
 	}
 
 	// Ajoutez d'autres logiques de recherche pour les emplacements, dates, etc.
@@ -74,6 +91,7 @@ func PerformSearch(query string) ([]s.SearchResult, error) {
 func containsIgnoreCase(s, query string) bool {
 	return strings.Contains(strings.ToLower(s), strings.ToLower(query))
 }
+
 func addResult(results *[]s.SearchResult, result s.SearchResult) {
 	for _, existingResult := range *results {
 		if existingResult.Name == result.Name {

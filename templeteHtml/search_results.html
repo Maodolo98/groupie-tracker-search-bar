@@ -1,45 +1,20 @@
 
+<!-- search_results.html -->
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<!-- <link href="/docs/static/search.css" rel="stylesheet"> -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résultats de la Recherche</title>
 </head>
 <body>
-<br><br>
-<table>
-  <thead>
-  <tr>
-    <th>Image</th>
-    <th>Artist/Band name</th>
-    <th>Members</th>
-    <th>Concert locations</th>
-    <th>First album date</th>
-    <th>Creation date</th>
-  </tr>
-  </thead>
-  <tbody id="myTable">
-    {{range .}}
-    <tr>
-      <td><a href="{{.Name}}"><img src="{{.Image}}"></a></td>
-      <td>{{.Name}}</td>
-      <td>
-        <ul>
-          {{range .Members}}
-        <li>{{.}}</li>
+    <h1>Résultats de la Recherche</h1>
+
+    <ul>
+        {{range .}}
+        <a href="{{.Name}}"><img src="{{.Image}}"></a>
+        <li>{{.Name}}</li>
         {{end}}
-      </ul>
-    </td>
-    <td> <ul>
-      {{range .Loc}}
-    <li>{{.}}</li>
-    {{end}}
-  </ul></td>
-    <td>{{.CreationDate}}</td>
-    <td>{{.FirstAlbum}}</td>
-    </tr>
-    {{end}}
-  
-  </tbody>
-</table>
+    </ul>
 </body>
 </html>

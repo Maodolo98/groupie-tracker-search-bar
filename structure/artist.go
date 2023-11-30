@@ -34,6 +34,7 @@ type Relation struct {
 }
 
 type SearchResult struct {
+	Id           int      `json:"id"`
 	Name         string   `json:"name"`
 	Image        string   `json:"image"`
 	CreationDate int      `json:"creationDate"`
