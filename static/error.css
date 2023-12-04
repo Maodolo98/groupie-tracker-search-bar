@@ -13,6 +13,9 @@ body{
     -ms-transform: translate(-50%, -50%);
     transform: translate(-50%, -50%);
   }
+  p{
+    color: aliceblue;
+  }
   .notfound {
     max-width: 410px;
     width: 100%;

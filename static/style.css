@@ -1,40 +1,71 @@
-*{
+* {
     margin: 0;
     padding: 0;
 }
+
 :root {
     --nav-color: blue;
 }
-body{
+
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    background-color: #022B42;
+    justify-content: center;
+    text-align: center;
+    z-index: 1;
+}
+
+nav {
+    display: grid;
+    grid-template-columns: 33% 34% 33%;
+    justify-content: center;
+    align-items: center;
+}
+
+body {
+
     font-family: 'Arial', sans-serif;
     background-color: #032030;
     color: #F0F3FA;
 }
-h2{
+
+.titre {
+    margin-top: 4% ;
+}
+.search {
+    display: inline-flex;
+    align-items: center;
+    justify-self: end;
+    background-image: #c22957;
+    color: #fff;
+}
+
+h2 {
     font-size: 20px;
 }
-.titre{
-    background-color: #022B42;
-    color: #F0F3FA;
-    text-align: center;
-    padding: 10px 0;
-    z-index: 1;
-    position : fixed;
-    width: 100%;
-    top: 0;
 
-}
-.search{
-display: inline-flex;
-align-items: center;
-background-image: #c22957;
-color: #fff;
-padding: 10px;
-}
 table a>img {
     border-radius: 5px 5px 0 0;
 }
-table{
+
+input[list="t"] {
+    width: 65%;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 40px;
+}
+
+input[type="submit"] {
+    font-size: 16px;
+    border-radius: 40px;
+    margin: auto;
+    padding: auto;
+
+}
+
+table {
     width: 300px;
     margin: 10px;
     background-color: #032030;
@@ -44,37 +75,75 @@ table{
     box-shadow: 0 0 10px #006DA4;
     transition: box-shadow 0.3s ease-in-out;
 }
-table:hover{
-    transform: scale(1.10); 
+
+table:hover {
+    transform: scale(1.10);
 }
- .infos{
+
+.infos {
     display: flex;
-    /* flex-direction: column; */
+    margin-top: 100px;
     flex-wrap: wrap;
     justify-content: space-around;
-   align-items: center;
-   z-index: 2;
-   margin-top: 9%;
+    align-items: center;
+    /* z-index: 2; */
 }
-h2,h1{
+
+h2,
+h1 {
     pointer-events: none;
     color: aliceblue;
 }
-.details{
+
+.details {
     align-items: center;
     text-align: center;
     color: white;
 }
+
+.nav a>img {
+    width: 90px;
+    /* Largeur de l'image */
+    height: 90px;
+    animation: rotate 5s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.nav {
+    display: grid;
+    font-family: fantasy;
+    font-style: italic;
+    font-size: larger;
+    margin-right: auto;
+    justify-content: center;
+}
+
 @media screen and (max-width:640px) {
-    .infos{
-       
+    .infos {
         width: 100%;
         justify-content: center;
     }
-    table{
+
+    table {
         width: 50%;
     }
-    th, td{
+
+    th,
+    td {
         width: 25%;
     }
+    input[type="submit"] {
+        margin-top: 2%;
+    }
+    
+
 }

@@ -11,6 +11,10 @@ import (
 
 func SearchHandler(w http.ResponseWriter, r *http.Request) {
 	searchTerm := r.URL.Query().Get("q")
+	if searchTerm == ""{
+		seachvHandler(w, r)
+		return
+	}
 	searchResults, err := getters.PerformSearch(searchTerm)
 	if err != nil {
 		http.Error(w, "Erreur lors de la recherche", http.StatusInternalServerError)

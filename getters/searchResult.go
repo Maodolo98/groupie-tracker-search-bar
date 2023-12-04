@@ -58,13 +58,13 @@ func PerformSearch(query string) ([]s.SearchResult, error) {
 			containsIgnoreCase(strconv.Itoa(artist.CreationDate), query) ||
 			containsIgnoreCase(artist.FirstAlbum, query) {
 
-			addResult(&searchResults, s.SearchResult{Name: artist.Name, Image: artist.Image, CreationDate: artist.CreationDate, FirstAlbum: artist.FirstAlbum, Members: artist.Members})
+			addResult(&searchResults, s.SearchResult{Name: artist.Name, Image: artist.Image, CreationDate: artist.CreationDate, FirstAlbum: artist.FirstAlbum, Members: artist.Members, Loc: locations})
 		}
 
 		// Recherche dans les membres
 		for _, member := range artist.Members {
 			if containsIgnoreCase(member, query) {
-				addResult(&searchResults, s.SearchResult{Name: artist.Name, Image: artist.Image, CreationDate: artist.CreationDate, FirstAlbum: artist.FirstAlbum, Members: artist.Members})
+				addResult(&searchResults, s.SearchResult{Name: artist.Name, Image: artist.Image, CreationDate: artist.CreationDate, FirstAlbum: artist.FirstAlbum, Members: artist.Members, Loc: locations})
 			}
 		}
 
