@@ -51,19 +51,19 @@ table a>img {
 }
 
 input[list="t"] {
-    width: 65%;
-    padding: 10px;
+    width: 90%;
+    padding: 20px;
     font-size: 16px;
-    border-radius: 40px;
+    border-radius: 30px;
 }
 
-input[type="submit"] {
+/* input[type="submit"] {
     font-size: 16px;
     border-radius: 40px;
     margin: auto;
     padding: auto;
 
-}
+} */
 
 table {
     width: 300px;
