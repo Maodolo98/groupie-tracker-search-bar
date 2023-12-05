@@ -19,7 +19,7 @@ header {
 
 nav {
     display: grid;
-    grid-template-columns: 33% 34% 33%;
+    grid-template-columns: 10% 50% 20%;
     justify-content: center;
     align-items: center;
 }
@@ -37,7 +37,7 @@ body {
 .search {
     display: inline-flex;
     align-items: center;
-    justify-self: end;
+    justify-content: center;
     background-image: #c22957;
     color: #fff;
 }
@@ -52,9 +52,10 @@ table a>img {
 
 input[list="t"] {
     width: 90%;
-    padding: 20px;
+    
+    padding: 10px;
     font-size: 16px;
-    border-radius: 30px;
+    border-radius: 10px;
 }
 
 /* input[type="submit"] {
@@ -82,7 +83,7 @@ table:hover {
 
 .infos {
     display: flex;
-    margin-top: 100px;
+    margin-top: 120px;
     flex-wrap: wrap;
     justify-content: space-around;
     align-items: center;
@@ -129,6 +130,7 @@ h1 {
 
 @media screen and (max-width:640px) {
     .infos {
+        margin-top: 60px;
         width: 100%;
         justify-content: center;
     }
@@ -144,6 +146,37 @@ h1 {
     input[type="submit"] {
         margin-top: 2%;
     }
+    header{
+        height: 50px;
+    }
+    input[list="t"]{
+        height: 10px;
+        padding: 3px;
+        
+    }
+    .titre{
+        font-size: 10px;
+    }
+    .nav a>img{
+        width: 45px;
+        height: 45px;
+    }
     
+
+}
+@media screen and (max-width:340px){
+    table a>img{
+        width: 80px;
+        height: 80px; 
+    }
+    .infos{
+        margin-top: 60px;
+    }
+    h2{
+        font-size: small;
+    }
+    nav {
+        grid-template-columns: 20% 45% 35%;
+    }
 
 }
