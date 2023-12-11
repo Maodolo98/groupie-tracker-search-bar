@@ -26,13 +26,13 @@ func PerformSearch(query string) ([]s.SearchResult, error) {
 	var wg sync.WaitGroup
 	for _, artist := range artists {
 		wg.Add(1)
-		go func(artist s.Artist) {
+		go func(art s.Artist) {
 			defer wg.Done()
 
-			locations, err := GetLocation("https://groupietrackers.herokuapp.com/api/locations/" + strconv.Itoa(artist.Id))
+			locations, err := GetLocation("https://groupietrackers.herokuapp.com/api/locations/" + strconv.Itoa(art.Id))
 			if err == nil {
 				locationsMutex.Lock()
-				locationsMap[artist.Id] = locations.Locations
+				locationsMap[art.Id] = locations.Locations
 				locationsMutex.Unlock()
 			}
 		}(artist)

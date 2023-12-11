@@ -24,12 +24,12 @@
                    <!--  <input type="submit" value="Rechercher"> -->
                     <datalist id="t">
                         {{range .Artistes}}
-                        <option value="{{.Name}}"></option>
+                        <option value="{{.Name}}">artitse</option>
                         {{range .Members}}
-                        <option value="{{.}}"></option>
+                        <option value="{{.}}">member</option>
                         {{end}}
-                        <option value="{{.FirstAlbum}}"></option>
-                        <option value="{{.CreationDate}}"></option>
+                        <option value="{{.FirstAlbum}}">FirstAlbum</option>
+                        <option value="{{.CreationDate}}">date</option>
                         {{end}}
                     </datalist>
                 </form>

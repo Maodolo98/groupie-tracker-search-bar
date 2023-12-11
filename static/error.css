@@ -16,6 +16,7 @@ body{
   p{
     color: aliceblue;
   }
+
   .notfound {
     max-width: 410px;
     width: 100%;
@@ -64,6 +65,9 @@ body{
     font-weight: 700;
     -webkit-box-shadow: 0px 4px 15px -5px #0046d5;
     box-shadow: 0px 4px 15px -5px #0046d5;
+  }
+  h2{
+    color: aliceblue;
   }
   h4{
     color: #F0F3FA;;

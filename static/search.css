@@ -45,6 +45,9 @@ table {
     /*     box-shadow: inset 0 0 6px #BA051A, inset 0 0 40px rgba(186, 5, 26, 0.3), inset 0 0 100px rgba(186, 5, 26, 0.5), 0 0 6px #BA051A, 0 0 40px rgba(186, 5, 26, 0.3), 0 0 100px rgba(186, 5, 26, 0.5);
  */
 }
+ul{
+    text-decoration: none;
+}
 
 a>img {
     border-radius: 40px;
@@ -63,78 +66,78 @@ th {
     text-shadow: 0px 0px 5px #318BF7, 0px 0px 10px #318BF7, 0px 0px 10px #318BF7, 0px 0px 80px rgba(49, 139, 247, 0.6), 0px 0px 100px rgba(49, 139, 247, 0.9);
 }
 
-
-@media (max-width: 826px) {
+@media (max-width: 910px) {
     table {
         overflow-x: auto;
-        height: 75%;
-
+        max-height: 75vh; /* Use viewport height for better responsiveness */
+       /*  font-size: small; */
     }
 
-    th,
-    td {
-        white-space: wrap;
-        /* Prevent text wrapping */
-        max-width: 150px;
-        /* Set a maximum width for cells */
+    th, td {
+        white-space: nowrap; /* Prevent text wrapping */
+        max-width: 90px;
+        font-size: 8px;
+         /* Adjust font size for better readability */
     }
 
     a>img {
-        height: 200px;
-        width: 100px;
-        border-radius: 40%;
+        height: 100px; /* Adjust image height for better responsiveness */
+        width: auto; /* Allow width to scale proportionally */
+        border-radius: 20%; /* Adjust border-radius */
     }
 }
 
-@media (max-width: 658px) {
+@media (max-width: 780px) {
     table {
         overflow-x: auto;
+        /* font-size: small; */
+    }
 
-    }
-    tr{
-        font-size: small;
-    }
-    tbody{
-        font-size: small;
+    th, td {
+        white-space: nowrap;
+        max-width: 70px;
+        font-size: 8px;
     }
 
     a>img {
-        height: 200px;
-        width: 100px;
-        border-radius: 40%;
+        height: 90px;
+        width: auto;
+        border-radius: 20%;
+    }
+}
+
+@media (max-width: 638px) {
+    table {
+        display: block; /* Switch to block layout for better responsiveness */
+        overflow-x: auto;
     }
 
-    th,
-    td {
-        white-space: wrap;
-        /* Prevent text wrapping */
+    th, td {
+        white-space: nowrap;
         max-width: 80px;
-        /* Set a maximum width for cells */
-    }
-}
-
-@media (max-width: 650px) {
-    table {
-        display: flex;
-        flex-wrap: wrap;
-
-    }
-
-    th,
-    td {
-        white-space: wrap;
-        /* Prevent text wrapping */
-        max-width: 95px;
-        /* Set a maximum width for cells */
+        font-size: 8px; /* Adjust font size further for smaller screens */
     }
 
     a>img {
-        height: 200px;
-        width: 100px;
-        border-radius: 60%;
+        height: 100px; /* Adjust image height further */
+        width: auto;
+        border-radius: 30%; /* Adjust border-radius */
     }
 
     tbody {
-        padding: 30px;
+        padding: 10px; /* Adjust padding */
+    }
+
+    @media (max-width: 480px) {
+
+        th, td {
+            white-space: nowrap;
+            max-width: 80px;
+            font-size: 7px; /* Adjust font size further for smaller screens */
+        }
+        a>img {
+            height: 80px; /* Further adjust image height for very small screens */
+            border-radius: 40%; /* Further adjust border-radius */
+        }
     }
 }

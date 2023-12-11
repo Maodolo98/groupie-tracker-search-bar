@@ -21,21 +21,23 @@
     <tbody id="myTable">
       {{range .}}
       <tr>
-        <td><a href="{{.Name}}"><img src="{{.Image}}"></a></td>
+        <td><a href="#"><img src="{{.Image}}"></a></td>
         <td>{{.Name}}</td>
         <td>
-          <ul>
+          
             {{range .Members}}
-            <li>{{.}}</li>
+            {{.}}
+            <br>
             {{end}}
-          </ul>
+          
         </td>
         <td>
-          <ul>
+          
             {{range .Loc}}
-            <li>{{.}}</li>
+            {{.}}
+            <br>
             {{end}}
-          </ul>
+          
         </td>
         <td>{{.CreationDate}}</td>
         <td>{{.FirstAlbum}}</td>

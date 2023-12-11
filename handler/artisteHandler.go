@@ -10,6 +10,13 @@ import (
 
 func ArtisteHandler(w http.ResponseWriter, r *http.Request) {
 	d := s.Data{}
+	if r.Method!=http.MethodGet{
+		d.ErrorNum = 405
+		d.ErrorText = "Method Not Allowed"
+		w.WriteHeader(d.ErrorNum)
+		ErrorHandler(w, r, d)
+		return
+	}
 	//id := r.URL.Query().Get("id")
 	id := GetId(r.URL.Path)
 	if id <= 0 || id >= 53 {
