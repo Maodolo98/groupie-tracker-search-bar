@@ -32,8 +32,9 @@ body {
 }
 
 .titre {
-    margin-top: 4% ;
+    margin-top: 4%;
 }
+
 .search {
     display: inline-flex;
     align-items: center;
@@ -41,6 +42,7 @@ body {
     background-image: #c22957;
     color: #fff;
 }
+
 
 h2 {
     font-size: 20px;
@@ -52,19 +54,13 @@ table a>img {
 
 input[list="t"] {
     width: 90%;
-    
+
     padding: 10px;
     font-size: 16px;
     border-radius: 10px;
 }
 
-/* input[type="submit"] {
-    font-size: 16px;
-    border-radius: 40px;
-    margin: auto;
-    padding: auto;
 
-} */
 
 table {
     width: 300px;
@@ -83,11 +79,10 @@ table:hover {
 
 .infos {
     display: flex;
-    margin-top: 120px;
     flex-wrap: wrap;
     justify-content: space-around;
     align-items: center;
-    /* z-index: 2; */
+
 }
 
 h2,
@@ -104,7 +99,7 @@ h1 {
 
 .nav a>img {
     width: 90px;
-    /* Largeur de l'image */
+
     height: 90px;
     animation: rotate 5s linear infinite;
 }
@@ -135,6 +130,10 @@ h1 {
         justify-content: center;
     }
 
+    h1 {
+        font-size: 20%;
+    }
+
     table {
         width: 50%;
     }
@@ -143,38 +142,47 @@ h1 {
     td {
         width: 25%;
     }
+
     input[type="submit"] {
         margin-top: 2%;
     }
-    header{
+
+    header {
         height: 50px;
     }
-    input[list="t"]{
+
+    input[list="t"] {
         height: 10px;
         padding: 3px;
-        
+
     }
-    .titre{
+
+    .titre {
         font-size: 10px;
     }
-    .nav a>img{
+
+    .nav a>img {
         width: 45px;
         height: 45px;
     }
-    
+
 
 }
-@media screen and (max-width:340px){
-    table a>img{
+
+@media screen and (max-width:340px) {
+    table a>img {
         width: 80px;
-        height: 80px; 
+        height: 80px;
     }
-    .infos{
+
+    .infos {
         margin-top: 60px;
     }
-    h2{
+
+    h2 {
         font-size: small;
     }
+
     nav {
         grid-template-columns: 20% 45% 35%;
     }

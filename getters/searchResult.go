@@ -67,22 +67,7 @@ func PerformSearch(query string) ([]s.SearchResult, error) {
 				addResult(&searchResults, s.SearchResult{Name: artist.Name, Image: artist.Image, CreationDate: artist.CreationDate, FirstAlbum: artist.FirstAlbum, Members: artist.Members, Loc: locations})
 			}
 		}
-
-		// Recherche dans les emplacements (utilisation de la carte préalablement construite)
-
-		/*
-			// Recherche dans les concerts
-			concert, err := GetDate("https://groupietrackers.herokuapp.com/api/dates/" + strconv.Itoa(artist.Id))
-			if err == nil {
-				for _, date := range concert.Dates {
-					if containsIgnoreCase(date, query) {
-						addResult(&searchResults, s.SearchResult{Name: date, Type: "Concert"})
-					}
-				}
-			}
-		*/
 	}
-
 	// Ajoutez d'autres logiques de recherche pour les emplacements, dates, etc.
 
 	return searchResults, nil
