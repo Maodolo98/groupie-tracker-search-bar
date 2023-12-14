@@ -21,7 +21,5 @@ func FetchData(url string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	fmt.Println("mao")
-
 	return data, nil
 }

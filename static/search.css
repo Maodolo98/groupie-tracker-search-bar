@@ -35,7 +35,7 @@ h3 {
 }
 
 table {
-    
+
     font-family: arial, sans-serif;
     border-collapse: collapse;
     width: 100%;
@@ -45,7 +45,8 @@ table {
     /*     box-shadow: inset 0 0 6px #BA051A, inset 0 0 40px rgba(186, 5, 26, 0.3), inset 0 0 100px rgba(186, 5, 26, 0.5), 0 0 6px #BA051A, 0 0 40px rgba(186, 5, 26, 0.3), 0 0 100px rgba(186, 5, 26, 0.5);
  */
 }
-ul{
+
+ul {
     text-decoration: none;
 }
 
@@ -53,9 +54,29 @@ a>img {
     border-radius: 40px;
 }
 
+.bu a {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    text-decoration: none;
+    text-transform: uppercase;
+    background: #F0F3FA;
+    display: inline-block;
+    padding: 15px 30px;
+    border-radius: 40px;
+    color: #032030;
+    font-weight: 700;
+    -webkit-box-shadow: 0px 4px 15px -5px #0046d5;
+    box-shadow: 0px 4px 15px -5px #0046d5;
+}
+
+.bu a:hover {
+    background-color: #032030;
+    color: #F0F3FA;
+}
+
 th,
 td {
-    /* border: 1px solid #dddddd; */ 
+    /* border: 1px solid #dddddd; */
     padding: 8px;
     text-align: center;
     /* Modification ici pour aligner le texte au centre */
@@ -69,21 +90,27 @@ th {
 @media (max-width: 910px) {
     table {
         overflow-x: auto;
-        max-height: 75vh; /* Use viewport height for better responsiveness */
-       /*  font-size: small; */
+        max-height: 75vh;
+        /* Use viewport height for better responsiveness */
+        /*  font-size: small; */
     }
 
-    th, td {
-        white-space: nowrap; /* Prevent text wrapping */
+    th,
+    td {
+        white-space: nowrap;
+        /* Prevent text wrapping */
         max-width: 90px;
         font-size: 8px;
-         /* Adjust font size for better readability */
+        /* Adjust font size for better readability */
     }
 
     a>img {
-        height: 100px; /* Adjust image height for better responsiveness */
-        width: auto; /* Allow width to scale proportionally */
-        border-radius: 20%; /* Adjust border-radius */
+        height: 100px;
+        /* Adjust image height for better responsiveness */
+        width: auto;
+        /* Allow width to scale proportionally */
+        border-radius: 20%;
+        /* Adjust border-radius */
     }
 }
 
@@ -93,7 +120,8 @@ th {
         /* font-size: small; */
     }
 
-    th, td {
+    th,
+    td {
         white-space: nowrap;
         max-width: 70px;
         font-size: 8px;
@@ -108,36 +136,47 @@ th {
 
 @media (max-width: 638px) {
     table {
-        display: block; /* Switch to block layout for better responsiveness */
+        display: block;
+        /* Switch to block layout for better responsiveness */
         overflow-x: auto;
     }
 
-    th, td {
+    th,
+    td {
         white-space: nowrap;
         max-width: 80px;
-        font-size: 8px; /* Adjust font size further for smaller screens */
+        font-size: 8px;
+        /* Adjust font size further for smaller screens */
     }
 
     a>img {
-        height: 100px; /* Adjust image height further */
+        height: 100px;
+        /* Adjust image height further */
         width: auto;
-        border-radius: 30%; /* Adjust border-radius */
+        border-radius: 30%;
+        /* Adjust border-radius */
     }
 
     tbody {
-        padding: 10px; /* Adjust padding */
+        padding: 10px;
+        /* Adjust padding */
     }
 
     @media (max-width: 480px) {
 
-        th, td {
+        th,
+        td {
             white-space: nowrap;
             max-width: 80px;
-            font-size: 7px; /* Adjust font size further for smaller screens */
+            font-size: 7px;
+            /* Adjust font size further for smaller screens */
         }
+
         a>img {
-            height: 80px; /* Further adjust image height for very small screens */
-            border-radius: 40%; /* Further adjust border-radius */
+            height: 80px;
+            /* Further adjust image height for very small screens */
+            border-radius: 40%;
+            /* Further adjust border-radius */
         }
     }
 }

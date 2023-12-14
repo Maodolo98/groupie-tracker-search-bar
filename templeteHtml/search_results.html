@@ -24,20 +24,20 @@
         <td><a href="#"><img src="{{.Image}}"></a></td>
         <td>{{.Name}}</td>
         <td>
-          
-            {{range .Members}}
-            {{.}}
-            <br>
-            {{end}}
-          
+
+          {{range .Members}}
+          {{.}}
+          <br>
+          {{end}}
+
         </td>
         <td>
-          
-            {{range .Loc}}
-            {{.}}
-            <br>
-            {{end}}
-          
+
+          {{range .Loc}}
+          {{.}}
+          <br>
+          {{end}}
+
         </td>
         <td>{{.CreationDate}}</td>
         <td>{{.FirstAlbum}}</td>
@@ -46,6 +46,9 @@
 
     </tbody>
   </table>
+  <div class="bu">
+    <a href="/">Go To Homepage</a>
+  </div>
 </body>
 
 </html>
