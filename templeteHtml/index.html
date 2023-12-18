@@ -24,7 +24,9 @@
                    <!--  <input type="submit" value="Rechercher"> -->
                     <datalist id="t">
                         {{range .Artistes}}
-                        <option value="{{.Name}}">artitse</option>
+                        <a href="/{{.Name}}">
+                            <option value="{{.Name}}">artitse</option>
+                        </a>
                         {{range .Members}}
                         <option value="{{.}}">member</option>
                         {{end}}
