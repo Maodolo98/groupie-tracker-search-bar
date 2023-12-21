@@ -5,6 +5,7 @@ import (
 	m "gp/structure"
 	"html/template"
 	"net/http"
+	"strconv"
 )
 
 var objetMap map[string][]m.Artist
@@ -35,6 +36,18 @@ func HomePageHandler(w http.ResponseWriter, r *http.Request) {
 		ErrorHandler(w, r, d)
 		return
 	}
+	var tab []m.Location
+	for i := 1; i <= 2; i++ {
+		location, err1 := t.GetLocation("https://groupietrackers.herokuapp.com/api/locations/" + strconv.Itoa(i))
+		if err1 != nil {
+			d.ErrorNum = 500
+			d.ErrorText = "internal server error   location"
+			w.WriteHeader(500)
+			ErrorHandler(w, r, d)
+			return
+		}
+		tab = append(tab, location)
+	}
 	// Utilisez un modèle HTML pour afficher les données des artistes
 	tmpl, err := template.ParseFiles("./templeteHtml/index.html")
 
@@ -48,8 +61,12 @@ func HomePageHandler(w http.ResponseWriter, r *http.Request) {
 	objetMap = map[string][]m.Artist{
 		"Artistes": artists,
 	}
+	detaill := map[string]interface{}{
+		"Artiste":   objetMap["Artistes"],
+		"Locations": tab,
+	}
 	// Affichez les données des artistes dans la réponse HTML
-	if err := tmpl.Execute(w, objetMap); err != nil {
+	if err := tmpl.Execute(w, detaill); err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}

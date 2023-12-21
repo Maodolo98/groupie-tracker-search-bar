@@ -21,9 +21,9 @@
             <div class="search">
                 <form action="/search" method="GET">
                     <input list="t" name="q" required="" placeholder="Rechercher...">
-                   <!--  <input type="submit" value="Rechercher"> -->
+                    <!--  <input type="submit" value="Rechercher"> -->
                     <datalist id="t">
-                        {{range .Artistes}}
+                        {{range .Artiste}}
                         <a href="/{{.Name}}">
                             <option value="{{.Name}}">artitse</option>
                         </a>
@@ -33,6 +33,9 @@
                         <option value="{{.FirstAlbum}}">FirstAlbum</option>
                         <option value="{{.CreationDate}}">date</option>
                         {{end}}
+                        {{range .Locations}}
+                        <option value="{{.}}">locations</option>
+                        {{end}}
                     </datalist>
                 </form>
             </div>
@@ -41,7 +44,7 @@
     </header>
 
     <div class="infos">
-        {{range .Artistes}}
+        {{range .Artiste}}
         <table>
             <tr>
                 <th>
