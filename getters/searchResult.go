@@ -29,12 +29,12 @@ func PerformSearch(query string) ([]s.SearchResult, error) {
 		go func(art s.Artist) {
 			defer wg.Done()
 
-			// locations, err := GetLocation("https://groupietrackers.herokuapp.com/api/locations/" + strconv.Itoa(art.Id))
-			// if err == nil {
-			// 	locationsMutex.Lock()
-			// 	// locationsMap[art.Id] = locations.Locations
-			// 	locationsMutex.Unlock()
-			// }
+			locations, err := GetLocation("https://groupietrackers.herokuapp.com/api/locations/" + strconv.Itoa(art.Id))
+			if err == nil {
+				locationsMutex.Lock()
+				locationsMap[art.Id] = locations.Locations
+				locationsMutex.Unlock()
+			}
 		}(artist)
 	}
 

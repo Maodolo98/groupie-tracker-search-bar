@@ -37,7 +37,7 @@ func HomePageHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var tab []m.Location
-	for i := 1; i <= 2; i++ {
+	for i := 1; i <= 52; i++ {
 		location, err1 := t.GetLocation("https://groupietrackers.herokuapp.com/api/locations/" + strconv.Itoa(i))
 		if err1 != nil {
 			d.ErrorNum = 500
